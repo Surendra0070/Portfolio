@@ -3,369 +3,605 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Gondela Surendra Reddy, QA Module Lead at FreshToHome with 10+ years in software testing: QA team leadership, end-to-end functional testing and production root cause analysis for e-commerce, payments and logistics.">
-<title>Gondela Surendra Reddy — QA Module Lead</title>
+<title>Gondela Surendra Reddy | QA Lead</title>
+<meta name="description" content="Gondela Surendra Reddy, QA Module Lead at FreshToHome with 10+ years in software testing: QA team leadership, complete functional coverage and production root cause analysis for e-commerce, payments and logistics.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg: #0B0F14;
-    --surface: #131920;
-    --surface-2: #1A222B;
-    --line: #232C36;
-    --text: #E7EDF3;
-    --text-dim: #8B98A5;
-    --pass: #3FB950;
-    --pass-dim: #1F3A26;
-    --warn: #D29922;
-    --warn-dim: #3A2F14;
-    --accent: #5FA8FF;
+    --paper:#EEF2F5;
+    --sheet:#FFFFFF;
+    --ink:#14273A;
+    --ink-soft:#4A5D70;
+    --rule:#C7D2DC;
+    --grid:#DCE4EB;
+    --pass:#1B7A4B;
+    --pass-bg:#E3F3EA;
+    --fail:#B83A26;
+    --fail-bg:#FBE9E5;
+    --warn:#A86A12;
+    --mark:#FFF1A8;
   }
-  *{margin:0;padding:0;box-sizing:border-box;}
+  *{box-sizing:border-box;margin:0;padding:0;}
   html{scroll-behavior:smooth;}
-  body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:'Inter',sans-serif;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
-  h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif;}
-  .mono{font-family:'JetBrains Mono',monospace;}
-  a{color:inherit;text-decoration:none;}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 32px;}
-  @media(max-width:640px){.wrap{padding:0 20px;}}
+  body{font-family:"Archivo",system-ui,sans-serif;font-variation-settings:"wdth" 100;background:var(--paper);color:var(--ink);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+  a{color:inherit;}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--pass);outline-offset:3px;border-radius:2px;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px;}
 
-  /* ---- NAV ---- */
-  nav{
-    position:sticky;top:0;z-index:50;
-    background:rgba(11,15,20,0.85);
-    backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line);
-  }
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;}
-  .nav-id{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pass);display:flex;align-items:center;gap:8px;}
-  .nav-id .dot{width:7px;height:7px;border-radius:50%;background:var(--pass);box-shadow:0 0 8px var(--pass);}
-  .nav-links{display:flex;gap:28px;font-size:14px;color:var(--text-dim);}
-  .nav-links a:hover{color:var(--text);}
-  @media(max-width:640px){.nav-links{display:none;}}
+  /* top bar */
+  .bar{position:sticky;top:0;z-index:10;background:rgba(238,242,245,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule);}
+  .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;}
+  .bar .who{font-weight:700;font-variation-settings:"wdth" 112;letter-spacing:-.01em;text-decoration:none;}
+  .bar nav{display:flex;gap:22px;font-size:15px;}
+  .bar nav a{text-decoration:none;color:var(--ink-soft);}
+  .bar nav a:hover{color:var(--ink);}
+  .bar .pdf{color:var(--ink);font-weight:600;border-bottom:2px solid var(--pass);}
+  @media(max-width:760px){.bar nav a:not(.pdf){display:none;}}
 
-  /* ---- HERO ---- */
-  .hero{padding:96px 0 80px;}
-  .hero-grid{max-width:640px;}
-  .eyebrow{
-    font-family:'JetBrains Mono',monospace;font-size:12.5px;letter-spacing:0.08em;
-    color:var(--pass);text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:10px;
-  }
-  .eyebrow::before{content:'';width:22px;height:1px;background:var(--pass);}
-  .hero h1{font-size:52px;font-weight:600;line-height:1.08;letter-spacing:-0.02em;margin-bottom:16px;}
-  @media(max-width:640px){.hero h1{font-size:36px;}}
-  .hero .role{font-size:19px;color:var(--text-dim);margin-bottom:22px;}
-  .hero .role strong{color:var(--text);font-weight:500;}
-  .hero p.desc{color:var(--text-dim);font-size:15.5px;max-width:46ch;margin-bottom:32px;}
-  .cta-row{display:flex;gap:14px;flex-wrap:wrap;}
-  .btn{
-    padding:12px 22px;border-radius:8px;font-size:14px;font-weight:500;
-    display:inline-flex;align-items:center;gap:8px;transition:all .15s ease;
-  }
-  .btn-primary{background:var(--pass);color:#0B0F14;}
-  .btn-primary:hover{background:#4ecb62;transform:translateY(-1px);}
-  .btn-ghost{border:1px solid var(--line);color:var(--text);}
-  .btn-ghost:hover{border-color:var(--text-dim);background:var(--surface);}
+  /* hero: the test case */
+  .hero{padding:64px 0 72px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;background-position:-1px -1px;border-bottom:1px solid var(--rule);}
+  .hero h1{font-size:clamp(44px,8vw,96px);line-height:.95;font-weight:800;font-variation-settings:"wdth" 125;letter-spacing:-.035em;margin-bottom:18px;}
+  .hero .sub{font-size:clamp(18px,2.2vw,22px);color:var(--ink-soft);max-width:44ch;margin-bottom:40px;}
+  .tc{position:relative;background:var(--sheet);border:1.5px solid var(--ink);max-width:860px;box-shadow:8px 8px 0 var(--ink);}
+  .tc-head{display:flex;justify-content:space-between;gap:16px;padding:14px 20px;border-bottom:1.5px solid var(--ink);font-weight:700;font-variation-settings:"wdth" 110;}
+  .tc-head span:last-child{font-weight:500;color:var(--ink-soft);}
+  .tc table{width:100%;border-collapse:collapse;}
+  .tc th,.tc td{text-align:left;vertical-align:top;padding:14px 20px;border-bottom:1px solid var(--rule);}
+  .tc tr:last-child th,.tc tr:last-child td{border-bottom:none;}
+  .tc tr:last-child td{padding-right:240px;padding-bottom:26px;}
+  .tc th{width:150px;font-weight:600;font-size:15px;color:var(--ink-soft);}
+  .tc td{font-size:16.5px;}
+  .tc ol{padding-left:20px;}
+  .tc li{margin-bottom:4px;}
+  .stamp{position:absolute;right:-18px;bottom:-34px;transform:rotate(-11deg);border:4px solid var(--pass);color:var(--pass);padding:10px 22px 8px;font-weight:900;font-variation-settings:"wdth" 125;font-size:44px;letter-spacing:.06em;line-height:1;background:rgba(255,255,255,.86);border-radius:6px;text-align:center;animation:stamp .5s cubic-bezier(.2,1.4,.4,1) .5s both;}
+  .stamp small{display:block;font-size:12px;letter-spacing:.02em;font-weight:700;font-variation-settings:"wdth" 100;margin-top:4px;}
+  @keyframes stamp{from{opacity:0;transform:rotate(-11deg) scale(1.9);}to{opacity:1;transform:rotate(-11deg) scale(1);}}
+  @media(max-width:700px){.tc tr:last-child td{padding-right:20px;padding-bottom:56px;}.tc th{width:auto;display:block;padding-bottom:2px;border-bottom:none;}.tc td{display:block;padding-top:0;}.stamp{right:8px;bottom:-30px;font-size:30px;}}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:64px;}
+  .btn{display:inline-block;padding:13px 22px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);font-size:16px;}
+  .btn.solid{background:var(--ink);color:#fff;}
+  .btn.solid:hover{background:#0b1a28;}
+  .btn.line:hover{background:var(--sheet);}
 
-  /* ---- SECTION HEADERS ---- */
-  section{padding:72px 0;border-top:1px solid var(--line);}
-  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:36px;}
-  .sec-num{font-family:'JetBrains Mono',monospace;color:var(--pass);font-size:13px;}
-  .sec-head h2{font-size:28px;font-weight:600;letter-spacing:-0.01em;}
-  .sec-sub{color:var(--text-dim);font-size:15px;max-width:60ch;margin-bottom:36px;margin-top:-24px;}
+  /* sections */
+  section{padding:84px 0;border-bottom:1px solid var(--rule);}
+  section h2{font-size:clamp(30px,4vw,44px);font-weight:800;font-variation-settings:"wdth" 118;letter-spacing:-.025em;line-height:1.05;margin-bottom:12px;}
+  .lead{color:var(--ink-soft);max-width:62ch;margin-bottom:36px;font-size:18px;}
 
-  /* ---- ABOUT ---- */
-  .about-text{font-size:17px;color:#C9D3DC;max-width:72ch;}
-  .about-text strong{color:var(--text);font-weight:600;}
-  .stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);margin-top:40px;border:1px solid var(--line);border-radius:10px;overflow:hidden;}
-  @media(max-width:640px){.stat-row{grid-template-columns:repeat(2,1fr);}}
-  .stat{background:var(--surface);padding:22px 20px;}
-  .stat .num{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:600;color:var(--pass);}
-  .stat .label{font-size:12.5px;color:var(--text-dim);margin-top:4px;}
+  /* coverage matrix */
+  .matrix{width:100%;border-collapse:collapse;background:var(--sheet);border:1.5px solid var(--ink);}
+  .matrix th,.matrix td{padding:16px 18px;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule);}
+  .matrix thead th{background:var(--ink);color:#fff;font-weight:600;font-size:15px;}
+  .matrix tbody th{font-weight:700;width:230px;font-variation-settings:"wdth" 108;}
+  .matrix td.st{width:110px;}
+  .pill{display:inline-block;font-weight:700;font-size:13.5px;padding:3px 10px;border-radius:3px;white-space:nowrap;}
+  .pill.pass{background:var(--pass-bg);color:var(--pass);}
+  .pill.fixed{background:var(--pass-bg);color:var(--pass);}
+  .pill.high{background:var(--fail-bg);color:var(--fail);}
+  .pill.top{background:var(--fail);color:#fff;}
+  .pill.med{background:#FFF1D6;color:#8A5410;}
+  @media(max-width:760px){.matrix thead{display:none;}.matrix tr{display:block;border-bottom:1px solid var(--rule);padding:10px 0;}.matrix th,.matrix td{display:block;border:none;padding:6px 16px;width:auto!important;}}
 
-  /* ---- EXPERIENCE ---- */
-  .job-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:32px;}
-  .job-head{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:8px;}
-  .job-head h3{font-size:21px;font-weight:600;}
-  .job-head .company{color:var(--pass);font-weight:500;}
-  .job-date{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--text-dim);border:1px solid var(--line);padding:4px 10px;border-radius:100px;white-space:nowrap;}
-  .job-loc{color:var(--text-dim);font-size:14px;margin-bottom:22px;}
-  .checklist{list-style:none;}
-  .checklist li{
-    display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line);
-    font-size:14.5px;color:#C9D3DC;
-  }
-  .checklist li:first-child{border-top:none;}
-  .checklist li::before{
-    content:'✓';flex-shrink:0;width:20px;height:20px;border-radius:5px;
-    background:var(--pass-dim);color:var(--pass);font-size:12px;
-    display:flex;align-items:center;justify-content:center;margin-top:1px;
-  }
+  /* defect log */
+  .log{width:100%;border-collapse:collapse;font-size:16px;background:var(--sheet);border:1.5px solid var(--ink);}
+  .log th,.log td{padding:13px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule);}
+  .log thead th{font-weight:600;font-size:14.5px;color:var(--ink-soft);background:#F6F8FA;border-bottom:1.5px solid var(--ink);}
+  .log td:first-child{width:110px;}
+  .log td:nth-child(2){width:150px;font-weight:600;}
+  .log td:last-child{width:170px;}
+  @media(max-width:760px){.log thead{display:none;}.log tr{display:block;padding:10px 0;border-bottom:1px solid var(--rule);}.log td{display:block;border:none;padding:4px 16px;width:auto!important;}}
 
-  /* ---- PROJECTS ---- */
-  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
-  @media(max-width:900px){.proj-grid{grid-template-columns:1fr;}}
-  .proj-card{
-    background:var(--surface);border:1px solid var(--line);border-radius:12px;
-    padding:24px;display:flex;flex-direction:column;gap:14px;transition:border-color .15s ease, transform .15s ease;
-  }
-  .proj-card:hover{border-color:#2E3A46;transform:translateY(-2px);}
-  .proj-status{
-    font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.04em;
-    color:var(--pass);background:var(--pass-dim);padding:4px 9px;border-radius:5px;
-    width:fit-content;text-transform:uppercase;
-  }
-  .proj-card h3{font-size:16.5px;font-weight:600;line-height:1.35;}
-  .proj-tools{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--text-dim);}
-  .proj-card p{font-size:13.8px;color:var(--text-dim);flex-grow:1;}
-  .proj-featured{grid-column:1 / -1;border-color:var(--pass);}
-  .proj-links{display:flex;gap:10px;flex-wrap:wrap;}
-  .proj-links span{
-    font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-dim);
-    border:1px solid var(--line);background:var(--surface-2);padding:5px 10px;border-radius:6px;
-  }
+  /* RCA */
+  .rca{display:grid;gap:22px;}
+  .case{background:var(--sheet);border:1.5px solid var(--ink);display:grid;grid-template-columns:1fr 1fr 1fr;}
+  .case > div{padding:20px 22px;border-right:1px solid var(--rule);}
+  .case > div:last-child{border-right:none;background:var(--mark);}
+  .case h3{font-size:14.5px;font-weight:600;color:var(--ink-soft);margin-bottom:6px;}
+  .case p{font-size:16.5px;}
+  .case .t{grid-column:1/-1;border-right:none;border-bottom:1.5px solid var(--ink);background:none;padding:14px 22px;font-weight:700;font-variation-settings:"wdth" 110;}
+  @media(max-width:760px){.case{grid-template-columns:1fr;}.case > div{border-right:none;border-bottom:1px solid var(--rule);}}
 
-  /* ---- SKILLS ---- */
-  .skill-groups{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 40px;}
-  @media(max-width:700px){.skill-groups{grid-template-columns:1fr;}}
-  .skill-group h4{
-    font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-dim);
-    text-transform:uppercase;letter-spacing:0.06em;margin-bottom:14px;
-  }
-  .tags{display:flex;flex-wrap:wrap;gap:8px;}
-  .tag{
-    font-size:13px;padding:7px 13px;border-radius:7px;background:var(--surface);
-    border:1px solid var(--line);color:#C9D3DC;
-  }
+  /* release history */
+  .releases{list-style:none;border-left:3px solid var(--ink);margin-left:10px;}
+  .rel{position:relative;padding:0 0 48px 34px;}
+  .rel:last-child{padding-bottom:0;}
+  .rel::before{content:"";position:absolute;left:-10px;top:8px;width:17px;height:17px;background:var(--paper);border:3px solid var(--ink);border-radius:50%;}
+  .rel.now::before{background:var(--pass);border-color:var(--pass);}
+  .rel .when{font-weight:600;color:var(--ink-soft);font-size:15px;}
+  .rel h3{font-size:24px;font-weight:800;font-variation-settings:"wdth" 112;letter-spacing:-.015em;line-height:1.2;margin:2px 0 4px;}
+  .rel .org{color:var(--ink-soft);margin-bottom:12px;}
+  .rel ul{padding-left:20px;max-width:72ch;}
+  .rel li{margin-bottom:6px;}
+  .rel h4{font-size:16px;font-weight:700;margin:14px 0 6px;}
 
-  /* ---- LEADERSHIP ---- */
-  .lead-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
-  @media(max-width:900px){.lead-grid{grid-template-columns:1fr;}}
-  .lead-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:26px;}
-  .lead-card .icon{width:36px;height:36px;border-radius:8px;background:var(--pass-dim);color:var(--pass);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-weight:600;margin-bottom:16px;}
-  .lead-card h4{font-size:16px;font-weight:600;margin-bottom:8px;}
-  .lead-card p{font-size:14px;color:var(--text-dim);}
+  /* projects */
+  .projects{display:grid;grid-template-columns:1fr 1fr;border-top:1.5px solid var(--ink);border-left:1.5px solid var(--ink);}
+  .proj{background:var(--sheet);padding:24px 24px 26px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);}
+  .proj h3{font-size:20px;font-weight:800;font-variation-settings:"wdth" 108;line-height:1.25;margin-bottom:10px;}
+  .proj dl{display:grid;grid-template-columns:92px 1fr;gap:6px 12px;font-size:15.5px;}
+  .proj dt{color:var(--ink-soft);font-weight:600;}
+  @media(max-width:760px){.projects{grid-template-columns:1fr;}.proj dl{grid-template-columns:1fr;gap:0;}.proj dd{margin-bottom:8px;}}
 
-  /* ---- CONTACT / FOOTER ---- */
-  footer{padding:72px 0 48px;text-align:center;}
-  footer h2{font-size:32px;margin-bottom:14px;}
-  footer p{color:var(--text-dim);margin-bottom:32px;}
-  .contact-row{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:56px;}
-  .foot-note{font-family:'JetBrains Mono',monospace;font-size:12px;color:#4A5560;}
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:34px 40px;}
+  .skills h3{font-size:17px;font-weight:700;margin-bottom:10px;padding-bottom:8px;border-bottom:1.5px solid var(--ink);}
+  .skills p{color:var(--ink-soft);font-size:16px;}
 
-  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease;}
-  .reveal.in{opacity:1;transform:translateY(0);}
+  /* education + contact */
+  .edu{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:19px;}
+  .edu strong{font-variation-settings:"wdth" 110;}
+  footer{background:var(--ink);color:#fff;padding:84px 0 60px;}
+  footer h2{font-size:clamp(34px,5vw,60px);font-weight:800;font-variation-settings:"wdth" 122;letter-spacing:-.03em;line-height:1;margin-bottom:16px;}
+  footer p{color:#C6D3DF;max-width:56ch;margin-bottom:30px;font-size:18px;}
+  footer .links{display:flex;flex-wrap:wrap;gap:14px;}
+  footer .btn{border-color:#fff;color:#fff;}
+  footer .btn.solid{background:#fff;color:var(--ink);}
+  footer .btn:hover{background:rgba(255,255,255,.12);}
+  footer .btn.solid:hover{background:#E6EDF3;}
+  footer .fine{margin-top:56px;font-size:14px;color:#8FA3B6;}
 
-  @media (prefers-reduced-motion: reduce){
-    *{animation:none !important;transition:none !important;}
-  }
+
+  /* project filters and domains */
+  .filters{display:flex;flex-wrap:wrap;gap:10px;margin:-8px 0 26px;}
+  .chip{font:inherit;font-size:15px;font-weight:600;padding:8px 14px;border:1.5px solid var(--ink);background:var(--sheet);color:var(--ink);cursor:pointer;border-radius:999px;}
+  .chip span{font-weight:500;color:var(--ink-soft);margin-left:2px;}
+  .chip:hover{background:#E4EAF0;}
+  .chip.on{background:var(--ink);color:#fff;}
+  .chip.on span{color:#C6D3DF;}
+  .proj{position:relative;}
+  .proj[hidden]{display:none;}
+  .dom{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:3px;margin-bottom:10px;}
+  .d-orders{background:#E2ECF7;color:#1F4F82;}
+  .d-pay{background:var(--pass-bg);color:var(--pass);}
+  .d-price{background:#FFF1D6;color:#8A5410;}
+  .d-rider{background:#F1E6F7;color:#6A3687;}
+  .d-app{background:#E3F2F4;color:#1C6B74;}
+  .proj{animation:none;}
+  .more{margin-top:28px;background:var(--sheet);border:1.5px solid var(--ink);padding:22px 26px;}
+  .more h3{font-size:17px;font-weight:700;margin-bottom:10px;}
+  .more ul{columns:2;column-gap:40px;padding-left:20px;}
+  .more li{margin-bottom:6px;break-inside:avoid;}
+  @media(max-width:760px){.more ul{columns:1;}}
+  #releases .log td:first-child{width:110px;white-space:nowrap;}
+  #releases .log td:nth-child(2){width:210px;}
+  #releases .log td:last-child{width:110px;}
+
+  /* hero photo */
+  .intro{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;margin-bottom:40px;}
+  .intro .sub{margin-bottom:0;}
+  .photo{width:220px;height:220px;border-radius:50%;object-fit:cover;border:1.5px solid var(--ink);box-shadow:8px 8px 0 var(--ink);background:var(--sheet);}
+  @media(max-width:760px){.intro{grid-template-columns:1fr;gap:22px;}.photo{order:-1;width:128px;height:128px;box-shadow:5px 5px 0 var(--ink);}}
+
+  /* how I test */
+  .plan{display:grid;grid-template-columns:1fr 1fr;border-top:1.5px solid var(--ink);border-left:1.5px solid var(--ink);}
+  .pcell{background:var(--sheet);padding:24px 26px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);}
+  .pcell h3{font-size:20px;font-weight:800;font-variation-settings:"wdth" 108;margin-bottom:8px;}
+  .ticks{list-style:none;}
+  .ticks li{position:relative;padding-left:30px;margin-bottom:8px;}
+  .ticks li::before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border:2px solid var(--pass);border-radius:3px;background:var(--pass-bg);}
+  .ticks li::after{content:"";position:absolute;left:6px;top:7px;width:5px;height:9px;border:solid var(--pass);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);}
+  @media(max-width:760px){.plan{grid-template-columns:1fr;}}
+
+  /* case studies */
+  .study{background:var(--sheet);border:1.5px solid var(--ink);margin-bottom:34px;box-shadow:8px 8px 0 var(--ink);}
+  .study header{padding:22px 26px 18px;border-bottom:1.5px solid var(--ink);}
+  .study header h3{font-size:clamp(22px,2.6vw,28px);font-weight:800;font-variation-settings:"wdth" 115;letter-spacing:-.015em;line-height:1.15;}
+  .study header p{color:var(--ink-soft);margin-top:4px;}
+  .study-body{display:grid;grid-template-columns:1fr 1fr;}
+  .sb{padding:22px 26px;border-right:1px solid var(--rule);}
+  .sb:last-child{border-right:none;}
+  .sb h4{font-size:15px;font-weight:700;color:var(--ink-soft);margin-bottom:6px;}
+  .sb ul{padding-left:20px;}
+  .sb li{margin-bottom:4px;}
+  .sb.result{background:var(--pass-bg);}
+  .sb.result h4{color:var(--pass);}
+  .flow{list-style:none;counter-reset:f;display:flex;flex-wrap:wrap;gap:10px;padding:18px 26px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:#F6F8FA;}
+  .flow li{counter-increment:f;position:relative;font-size:15px;font-weight:600;background:var(--sheet);border:1.5px solid var(--ink);padding:8px 14px 8px 40px;}
+  .flow li::before{content:counter(f);position:absolute;left:8px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:12.5px;display:grid;place-items:center;}
+  .flow li:not(:last-child)::after{content:"";position:absolute;right:-11px;top:50%;width:10px;height:1.5px;background:var(--ink);}
+  @media(max-width:760px){.study-body{grid-template-columns:1fr;}.sb{border-right:none;border-bottom:1px solid var(--rule);}.flow{flex-direction:column;}.flow li::after{display:none;}}
+
+  /* samples */
+  .samples{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;}
+  .artifact{background:var(--sheet);border:1.5px solid var(--ink);padding:24px 26px;}
+  .artifact h3{font-size:20px;font-weight:800;font-variation-settings:"wdth" 108;margin-bottom:6px;}
+  .artifact .meta{color:var(--ink-soft);font-size:15px;margin-bottom:14px;}
+  .mini{width:100%;border-collapse:collapse;font-size:15.5px;}
+  .mini th,.mini td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);}
+  .mini thead th{border-bottom:1.5px solid var(--ink);color:var(--ink-soft);font-weight:600;}
+  .bugdl{display:grid;grid-template-columns:110px 1fr;gap:10px 14px;font-size:15.5px;margin-top:12px;}
+  .bugdl dt{font-weight:600;color:var(--ink-soft);}
+  .bugdl ol{padding-left:18px;}
+  @media(max-width:860px){.samples{grid-template-columns:1fr;}.bugdl{grid-template-columns:1fr;gap:2px;}.bugdl dd{margin-bottom:8px;}}
+
+  /* show all */
+  .showall{display:block;margin:26px auto 0;font:inherit;font-weight:700;font-size:16px;padding:12px 24px;background:var(--sheet);border:1.5px solid var(--ink);color:var(--ink);cursor:pointer;box-shadow:4px 4px 0 var(--ink);}
+  .showall:hover{background:#E4EAF0;}
+  .showall[hidden]{display:none;}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;scroll-behavior:auto!important;}}
 </style>
 </head>
 <body>
 
-<nav>
+<header class="bar">
   <div class="wrap">
-    <div class="nav-id"><span class="dot"></span>surendra.qa</div>
-    <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
+    <a class="who" href="#top">Surendra Reddy Gondela</a>
+    <nav aria-label="Sections">
+      <a href="#history">Experience</a>
+      <a href="#approach">How I test</a>
+      <a href="#cases">Case studies</a>
       <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#education">Education</a>
+      <a href="#samples">Samples</a>
       <a href="#contact">Contact</a>
-    </div>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="wrap">
-    <div class="eyebrow">QA Module Lead · FreshToHome · 10+ Years in QA</div>
-    <h1>Gondela Surendra<br>Reddy</h1>
-    <p class="role">Owns quality end-to-end for <strong>order, payments, pricing, logistics &amp; CRM</strong> systems across a high-scale e-commerce platform.</p>
-    <p class="desc">Leads the QA team and test strategy across 4+ interdependent microservices spanning India and UAE — from sprint planning through production sign-off — and debugs production issues down to the root cause through logs, APIs and data.</p>
-    <div class="cta-row">
-      <a href="#contact" class="btn btn-primary">Get in touch</a>
-      <a href="#experience" class="btn btn-ghost">View experience</a>
-    </div>
+      <a class="pdf" href="Surendra_Reddy_Gondela_QA_Lead_Resume.pdf" download>Resume PDF</a>
+    </nav>
   </div>
 </header>
 
-<section id="about">
+<main id="top">
+<div class="hero">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="sec-num">01</span><h2>About</h2></div>
-    <p class="about-text reveal">
-      With 10+ years in software testing, Surendra leads quality across FreshToHome's core e-commerce systems — <strong>order management, payments &amp; refunds, pricing &amp; catalog, delivery logistics, and CRM/campaigns</strong>. Rather than testing modules in isolation, he coordinates QA across the microservices they depend on, so a fix in one system doesn't quietly break another. His path here started in payment gateway and pharmacy platform testing, giving him a foundation in functional, regression, and acceptance testing that now shows up in how he structures QA at scale. He debugs like a developer: when something breaks in production he traces it through server logs, API requests and responses, MySQL data, cron jobs and Kafka/Redpanda events, and confirms the root cause before handing it over, so fixes land faster. He's comfortable going deep into mobile app internals (Cordova, React Native) too, and just as comfortable building the review processes and documentation that let a growing QA team move faster without cutting corners.
-    </p>
-    <div class="stat-row reveal">
-      <div class="stat"><div class="num">10+</div><div class="label">Years in software testing</div></div>
-      <div class="stat"><div class="num">2</div><div class="label">Regions (India &amp; UAE)</div></div>
-      <div class="stat"><div class="num">99%</div><div class="label">Defect validity (840+ raised since 2021)</div></div>
-      <div class="stat"><div class="num">3+</div><div class="label">QA engineers mentored</div></div>
+    <div class="intro">
+      <div>
+        <h1>Gondela Surendra Reddy</h1>
+        <p class="sub">QA Module Lead at FreshToHome. 10+ years making sure payments, refunds, pricing and deliveries work before customers find out they don't.</p>
+      </div>
+      <img class="photo" src="surendra.jpg" alt="Portrait of Gondela Surendra Reddy" width="220" height="220">
+    </div>
+
+    <div class="tc" role="region" aria-label="Profile written as a test case">
+      <div class="tc-head"><span>Test case: hire a QA lead</span><span>Priority: High</span></div>
+      <table>
+        <tr><th scope="row">Objective</th><td>Find a QA lead who runs the team, covers every scenario, and finds the root cause of production issues.</td></tr>
+        <tr><th scope="row">Preconditions</th><td>10+ years in software testing. 6+ years leading QA for a high-volume e-commerce and quick-commerce platform across web, m-site, Android, iOS, the delivery app and Magento admin.</td></tr>
+        <tr><th scope="row">Steps</th><td><ol>
+          <li>Plan sprint testing, set test strategy and estimates, and sign off releases.</li>
+          <li>Test positive, negative, boundary, integration, regression and backward-compatibility scenarios.</li>
+          <li>Trace production failures through logs, APIs, SQL and event streams to the root cause.</li>
+        </ol></td></tr>
+        <tr><th scope="row">Expected result</th><td>Bugs are caught before release, and fixes land faster because developers get the cause, not just the symptom.</td></tr>
+      </table>
+      <div class="stamp" aria-label="Status: passed">PASSED<small>Ready for QA lead roles</small></div>
+    </div>
+
+    <div class="hero-actions">
+      <a class="btn solid" href="#contact">Contact Surendra</a>
+      <a class="btn line" href="Surendra_Reddy_Gondela_QA_Lead_Resume.pdf" download>Download resume (PDF)</a>
+    </div>
+  </div>
+</div>
+
+<section id="coverage">
+  <div class="wrap">
+    <h2>Coverage matrix</h2>
+    <p class="lead">What a QA lead role needs, mapped to where Surendra has done it.</p>
+    <table class="matrix">
+      <thead><tr><th scope="col">Requirement</th><th scope="col">Evidence</th><th scope="col">Status</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Leading the QA team</th><td>Promoted from Senior QA Engineer to QA Module Lead. Plans sprint testing against dev commitments, mentors new joiners, interviews QA candidates and reviews the team's test cases.</td><td class="st"><span class="pill pass">Pass</span></td></tr>
+        <tr><th scope="row">Functional testing, all scenarios</th><td>Writes test plans and cases for positive, negative and boundary paths, then runs regression across web, m-site, Android, iOS and admin.</td><td class="st"><span class="pill pass">Pass</span></td></tr>
+        <tr><th scope="row">Root cause analysis</th><td>Handles production issues from triage to verified fix, using server logs, SQL, API payloads, cron logs and Kafka/Redpanda events.</td><td class="st"><span class="pill pass">Pass</span></td></tr>
+        <tr><th scope="row">Payments and refunds</th><td>Juspay, Razorpay, Ngenius, Amazon Pay Later, CRED, Simpl and dynamic QR. Refunds, credit memos and COD flows.</td><td class="st"><span class="pill pass">Pass</span></td></tr>
+        <tr><th scope="row">Pricing and catalog</th><td>Owned QA for the QC Partner Pricing Editor through to its Nov 2025 production sign-off, and tested the move to tax-inclusive pricing in India.</td><td class="st"><span class="pill pass">Pass</span></td></tr>
+        <tr><th scope="row">Logistics and quick commerce</th><td>Owned QA for the quick-commerce rollout and the pETA (predictive ETA) integration. Tested delivery slots, 3PL dispatch, the rider app and call masking.</td><td class="st"><span class="pill pass">Pass</span></td></tr>
+        <tr><th scope="row">Release quality</th><td>Verified iOS, Android, delivery app and m-site releases, including the Android 16 KB build for the Google Play deadline.</td><td class="st"><span class="pill pass">Pass</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="history">
+  <div class="wrap">
+    <h2>Release history</h2>
+    <p class="lead">Career so far, newest first.</p>
+    <ol class="releases">
+      <li class="rel now">
+        <div class="when">Jun 2022 to now</div>
+        <h3>QA Module Lead</h3>
+        <div class="org">FreshToHome, Bengaluru</div>
+        <h4>Leading the team</h4>
+        <ul>
+          <li>Plan sprint testing against development commitments, set test strategy and estimates, and give release sign-off.</li>
+          <li>Mentor new joiners, support junior testers, interview QA candidates and review the test cases the team executes.</li>
+          <li>Review requirements with product owners and flag gaps at the first demo, before development goes far.</li>
+          <li>Redesigned the team's test case and defect tracker, replacing five phase-wise sheets with one master sheet and a live dashboard.</li>
+          <li>Built flowcharts for complex geolocation flows and wrote onboarding documents that help new QA hires ramp up faster.</li>
+          <li>Edited the deployment note and the SOP for the QC Partner Pricing Editor in Confluence, and gives QA demos before sign-off.</li>
+        </ul>
+        <h4>Testing and production support</h4>
+        <ul>
+          <li>Raised 840+ defects since 2021 with a 99% validity rate, including 237 of Highest or High priority.</li>
+          <li>Own production issue triage: reproduce, isolate the failing layer (UI, API, data or job) and confirm the root cause with logs and SQL.</li>
+          <li>Test APIs with Postman and check data directly in MySQL after every critical flow.</li>
+        </ul>
+      </li>
+      <li class="rel">
+        <div class="when">Jul 2020 to May 2022</div>
+        <h3>Senior QA Engineer</h3>
+        <div class="org">FreshToHome, Bengaluru</div>
+        <ul>
+          <li>Tested payment gateway integrations, refunds, delivery app flows and partner integrations end to end.</li>
+          <li>Prepared the test plan for the CustomerGlu campaign integration and reviewed the team's test cases.</li>
+          <li>Took ownership of retail store testing and supported juniors with domain knowledge.</li>
+        </ul>
+      </li>
+      <li class="rel">
+        <div class="when">Sep 2019 to Jun 2020</div>
+        <h3>Senior QA Engineer</h3>
+        <div class="org">DBAUX Technologies, Bengaluru (client: FreshToHome and FTH Daily)</div>
+        <ul>
+          <li>Wrote functional test plans and ran end-to-end, regression and acceptance testing.</li>
+          <li>Wrote and ran refund test cases, and shared test cases with developers before development started.</li>
+          <li>Estimated QA effort and drafted standard test strategy plans.</li>
+        </ul>
+      </li>
+      <li class="rel">
+        <div class="when">Apr 2014 to Jun 2017</div>
+        <h3>QA Engineer (freelance)</h3>
+        <div class="org">ICRO Technologies, a pharmacy management tool</div>
+        <ul>
+          <li>Wrote functional and QA test plans and ran end-to-end testing.</li>
+          <li>Tracked defects through release, created test data and reported status to the test manager weekly.</li>
+        </ul>
+      </li>
+      <li class="rel">
+        <div class="when">Apr 2010 to Apr 2011</div>
+        <h3>Customer Care Executive</h3>
+        <div class="org">Hinduja Global Solutions</div>
+        <ul><li>Handled inbound customer calls and resolved queries and complaints on time.</li></ul>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="approach">
+  <div class="wrap">
+    <h2>How I test</h2>
+    <p class="lead">The approach Surendra uses as a lead, on every feature from planning to release.</p>
+    <div class="plan">
+      <div class="pcell">
+        <h3>Risk first</h3>
+        <p>Money and data paths get tested first and hardest: payments, refunds, pricing, cashback and stock. A wrong price or a stuck refund costs more than a misaligned button.</p>
+      </div>
+      <div class="pcell">
+        <h3>Scope, written down</h3>
+        <p>Every plan states what is in scope, what is out of scope, which platforms are affected (web, m-site, Android, iOS, admin, delivery app) and which older app versions must keep working.</p>
+      </div>
+      <div class="pcell">
+        <h3>Entry criteria</h3>
+        <ul class="ticks">
+          <li>Requirements reviewed with the product owner, gaps raised at the first demo</li>
+          <li>Build deployed to the QA server with the dev demo done</li>
+          <li>Test cases reviewed and shared with developers</li>
+        </ul>
+      </div>
+      <div class="pcell">
+        <h3>Exit criteria and sign-off</h3>
+        <ul class="ticks">
+          <li>All Highest and High defects fixed and re-verified</li>
+          <li>Positive, negative and boundary cases passed</li>
+          <li>Regression passed on every affected platform</li>
+          <li>Data checked in the database, not just on screen</li>
+          <li>Backward compatibility checked against the live app version</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="experience">
+<section id="cases">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="sec-num">02</span><h2>Experience</h2></div>
-    <div class="job-card reveal">
-      <div class="job-head">
-        <div>
-          <h3>QA Module Lead <span class="mono" style="color:var(--text-dim);font-size:14px;">@</span> <span class="company">FreshToHome</span></h3>
-        </div>
-        <div class="job-date">JULY 2020 — PRESENT</div>
-      </div>
-      <div class="job-loc">Bengaluru, India · QA Module Lead (Jun 2022 – Present) · Senior QA Engineer (Jul 2020 – May 2022)</div>
-      <ul class="checklist">
-        <li>Joined as Senior QA Engineer and was promoted to QA Module Lead. Plan sprint testing against dev commitments, set test strategy and estimates, give release sign-off, and interview QA candidates for the team.</li>
-        <li>Own end-to-end QA for order management, payments/refunds, pricing, logistics, and CRM modules, coordinating test strategy across 4+ interdependent microservices for both India and UAE operations.</li>
-        <li>Redesigned the credit-memo and refund testing framework across COD, Razorpay, Juspay, and UPI, cutting refund-related production escalations by surfacing 15+ edge-case failures before rollout.</li>
-        <li>Lead QA sign-off for the B2B pricing and catalog platform, safeguarding pricing accuracy for partner channels including MRPL, Dunzo, and BlinkIt through 5+ release cycles.</li>
-        <li>Built and scaled the test framework for the Rider Payout system, validating payout accuracy across 44+ orders, 8 hub codes, and 4 regions ahead of a company-wide rollout.</li>
-        <li>Manage and mentor a team of 3+ QA engineers, running structured test-case reviews, KT sessions, and defect-pattern audits that measurably improved team-wide defect-detection rates.</li>
-        <li>Serve as the QA point of contact for production incidents: reproduce the issue, isolate the failing layer (UI, API, data or job), confirm the root cause with logs and SQL, and validate hotfixes before deployment.</li>
-        <li>Took ownership of QA for the quick-commerce rollout and led testing of the pETA (predictive ETA) integration, delivery slots and SLA buffer zones.</li>
-        <li>Raised 840+ defects since 2021 with a 99% validity rate (only 6 rejected), including 237 of Highest or High priority.</li>
-        <li>Own release-readiness for the NinjaCat/Redpanda CRM and campaign platform, catching integration-breaking regressions before they reached production customers.</li>
-        <li>Established the team's QA operating rhythm — retrospectives, sprint demos, and onboarding documentation — to standardize quality practices across modules.</li>
-      </ul>
-    </div>
+    <h2>Case studies</h2>
+    <p class="lead">Three features in depth: the problem, how Surendra tested them, and what changed because of it.</p>
 
-    <div class="job-card reveal" style="margin-top:20px;">
-      <div class="job-head">
-        <div>
-          <h3>Senior QA Engineer <span class="mono" style="color:var(--text-dim);font-size:14px;">@</span> <span class="company">DBAUX Technologies</span></h3>
-        </div>
-        <div class="job-date">SEPT 2019 — JUNE 2020</div>
+    <article class="study">
+      <header><h3>Partner pricing that could not be wrong</h3><p>QC Partner Pricing Editor, 2025</p></header>
+      <div class="study-body">
+        <div class="sb"><h4>Problem</h4><p>Partner prices for quick-commerce channels were calculated from tier %, markup and discount rules, then synced across three systems. One wrong rule could push a wrong price to every partner.</p></div>
+        <div class="sb"><h4>Approach</h4><p>Wrote the test case file, tested every rule with its effective dates, and checked the saved prices directly in the pricing history tables after each push.</p></div>
       </div>
-      <div class="job-loc">Bengaluru, India · Client: FreshToHome, FTH Daily</div>
-      <ul class="checklist">
-        <li>Created functional testing plans and executed end-to-end test cycles for FreshToHome and FTH Daily, documenting regression and acceptance testing procedures.</li>
-        <li>Designed and executed test cases for the Ngenius and Razorpay payment gateways, along with refund functionality across order flows.</li>
-        <li>Authored feature-testing documentation and delivered test cases to developers ahead of feature builds, logging defects in the bug-tracking system.</li>
-        <li>Estimated workload requirements and built standard test strategy plans for upcoming sprints.</li>
-      </ul>
-    </div>
+      <ol class="flow" aria-label="Flow that was tested">
+        <li>Category manager edits price</li><li>Rules calculate partner price</li><li>Approval pipeline</li><li>Send to partners</li><li>Synced to QC, FTH and Magento</li>
+      </ol>
+      <div class="study-body">
+        <div class="sb"><h4>Scenarios covered</h4><ul><li>Tier, markup and discount combinations</li><li>Rules before and after the effective-till date</li><li>Geo catalogs and partner mapping changes</li><li>Approval steps and role-based access</li><li>Markup values below 0 and above 100</li></ul></div>
+        <div class="sb result"><h4>Result</h4><p>Caught MRP saved as 0, prices ignoring markup after expiry, items skipping approval, and parent MRP not reaching child products. QA signed off the Nov 2025 production release.</p></div>
+      </div>
+    </article>
 
-    <div class="job-card reveal" style="margin-top:20px;">
-      <div class="job-head">
-        <div>
-          <h3>QA Engineer <span class="mono" style="color:var(--text-dim);font-size:14px;">@</span> <span class="company">ICRO Technologies</span></h3>
-        </div>
-        <div class="job-date">APRIL 2014 — JUNE 2017</div>
+    <article class="study">
+      <header><h3>Calls that protect both sides</h3><p>Call masking between customers and riders, 2026</p></header>
+      <div class="study-body">
+        <div class="sb"><h4>Problem</h4><p>Customers and delivery riders needed to call each other without seeing each other's real phone numbers, across three apps that update on different schedules.</p></div>
+        <div class="sb"><h4>Approach</h4><p>Tested every combination of old and new builds of the customer app, delivery app and admin settings, because riders and customers never update at the same time.</p></div>
       </div>
-      <div class="job-loc">India · Freelance · Pharmacy Management Platform</div>
-      <ul class="checklist">
-        <li>Developed functional testing plans and executed end-to-end testing for a pharmacy management platform, covering regression and acceptance testing.</li>
-        <li>Refined test plans and built QA test strategies, tracking defects through the software release cycle and preparing test data for the SDLC.</li>
-        <li>Delivered weekly test-plan status updates to the test manager and monitored the defect-tracking system for emerging issues.</li>
-      </ul>
-    </div>
+      <ol class="flow" aria-label="Flow that was tested">
+        <li>Rider taps call</li><li>Masked number connects</li><li>Delivery completes</li><li>Call window closes</li><li>Masking can be turned off</li>
+      </ol>
+      <div class="study-body">
+        <div class="sb"><h4>Scenarios covered</h4><ul><li>All mixes of old and new app versions</li><li>Redialing from the phone's call log</li><li>Calls after delivery, inside and outside the time window</li><li>Invalid window values, such as text or numbers above the limit</li><li>Masking turned off in the admin settings</li></ul></div>
+        <div class="sb result"><h4>Result</h4><p>Logged 8 bugs before release, including the real number showing in the dialer and redial bypassing masking. All were fixed before the feature went live.</p></div>
+      </div>
+    </article>
 
-    <div class="job-card reveal" style="margin-top:20px;">
-      <div class="job-head">
-        <div>
-          <h3>Customer Care Executive <span class="mono" style="color:var(--text-dim);font-size:14px;">@</span> <span class="company">Hinduja Global Solutions</span></h3>
-        </div>
-        <div class="job-date">APRIL 2010 — APRIL 2011</div>
+    <article class="study">
+      <header><h3>Refunds that actually reach the customer</h3><p>Refunds and credit memos, 2021 to 2026</p></header>
+      <div class="study-body">
+        <div class="sb"><h4>Problem</h4><p>Refunds run through Magento credit memos, tax rules and the payment gateway. A failure anywhere means a customer who paid and never got their money back.</p></div>
+        <div class="sb"><h4>Approach</h4><p>Tested refunds for every product type and payment method, then followed each refund into the gateway and the database to confirm the money actually moved.</p></div>
       </div>
-      <div class="job-loc">India</div>
-      <ul class="checklist">
-        <li>Handled inbound customer calls, resolving queries and complaints with a strong track record of customer satisfaction.</li>
+      <ol class="flow" aria-label="Flow that was tested">
+        <li>Order cancelled or edited</li><li>Credit memo created</li><li>Tax recalculated</li><li>Gateway refund call</li><li>Customer refunded</li>
+      </ol>
+      <div class="study-body">
+        <div class="sb"><h4>Scenarios covered</h4><ul><li>Combos with taxable items</li><li>Multiple invoices on one order</li><li>Partial refunds and small decimal differences</li><li>Gateway keys changed after the order</li><li>Negative or over-limit amounts</li></ul></div>
+        <div class="sb result"><h4>Result</h4><p>Found two Highest-priority failures (auto refund not working, and combo refunds failing), plus refunds stuck when captured and invoiced amounts differed. Later tested the sanity checks that now block bad amounts.</p></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="defects">
+  <div class="wrap">
+    <h2>Defect log</h2>
+    <p class="lead">A sample of what Surendra caught before customers did. Every one was fixed.</p>
+    <table class="log">
+      <thead><tr><th scope="col">Severity</th><th scope="col">Area</th><th scope="col">What broke</th><th scope="col">Status</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill top">Highest</span></td><td>Refunds</td><td>Auto refunds were not being sent back to the customer.</td><td><span class="pill fixed">Fixed</span></td></tr>
+        <tr><td><span class="pill top">Highest</span></td><td>Refunds</td><td>Credit memo refunds failed for combo products with taxable items.</td><td><span class="pill fixed">Fixed</span></td></tr>
+        <tr><td><span class="pill top">Highest</span></td><td>Cashback</td><td>Expiring promotional cashback turned into permanent wallet cash on refund and on cart edit.</td><td><span class="pill fixed">Fixed before release</span></td></tr>
+        <tr><td><span class="pill high">High</span></td><td>Payments</td><td>Cash on delivery was allowed above the order limit.</td><td><span class="pill fixed">Fixed</span></td></tr>
+        <tr><td><span class="pill high">High</span></td><td>Pricing</td><td>Partner prices ignored markup and discount rules once the offer date had passed.</td><td><span class="pill fixed">Fixed</span></td></tr>
+        <tr><td><span class="pill high">High</span></td><td>Orders</td><td>Order and invoice totals broke after an order was edited through XML-RPC.</td><td><span class="pill fixed">Fixed</span></td></tr>
+        <tr><td><span class="pill high">High</span></td><td>Support chat</td><td>Customers could not take a photo to report a quality issue.</td><td><span class="pill fixed">Fixed</span></td></tr>
+        <tr><td><span class="pill high">High</span></td><td>Privacy</td><td>Masked phone numbers leaked into the phone dialer, and redialing bypassed masking.</td><td><span class="pill fixed">Fixed before release</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="rca">
+  <div class="wrap">
+    <h2>Root cause, not just symptoms</h2>
+    <p class="lead">Surendra debugs like a developer. When something fails, he follows it through the system until he can point to the cause.</p>
+    <div class="rca">
+      <div class="case">
+        <div class="t">Refunds stuck in processing</div>
+        <div><h3>Symptom</h3><p>Some customer refunds never completed.</p></div>
+        <div><h3>Traced through</h3><p>Payment capture records, invoices and the gateway refund call.</p></div>
+        <div><h3>Root cause</h3><p>The captured amount and the invoiced amount did not match, so the refund was blocked.</p></div>
+      </div>
+      <div class="case">
+        <div class="t">Customers receiving the same SMS again and again</div>
+        <div><h3>Symptom</h3><p>Cashback SMS kept going to the same customers.</p></div>
+        <div><h3>Traced through</h3><p>SMS logs and the scheduled notification job.</p></div>
+        <div><h3>Root cause</h3><p>The cashback notification job kept re-sending. The fix was verified in the logs after release.</p></div>
+      </div>
+      <div class="case">
+        <div class="t">CRM campaigns failing silently</div>
+        <div><h3>Symptom</h3><p>Campaigns were created, but nothing reached customers.</p></div>
+        <div><h3>Traced through</h3><p>Redpanda event logs and the calls from the campaign tool.</p></div>
+        <div><h3>Root cause</h3><p>Events were not reaching Redpanda because the campaign tool hit connection errors.</p></div>
+      </div>
+    </div>
+    <div class="more">
+      <h3>Other production issues he investigated</h3>
+      <ul>
+        <li>Stock reducing on its own without matching orders.</li>
+        <li>Orders moving to shipped automatically.</li>
+        <li>Cash on delivery retries failing in FTH Daily.</li>
+        <li>Invoices generated with a negative amount.</li>
+        <li>Invoices going wrong after an order was edited.</li>
+        <li>Stock errors during multi-hub transfers.</li>
       </ul>
     </div>
   </div>
 </section>
+
 
 <section id="projects">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="sec-num">03</span><h2>Key Projects</h2></div>
-    <p class="sec-sub reveal">Selected initiatives led end-to-end, from test design through production sign-off.</p>
-    <div class="proj-grid">
-      <div class="proj-card reveal proj-featured">
-        <div class="proj-status">Resolved</div>
-        <h3>Combo Product Feature Rollout</h3>
-        <div class="proj-tools">Magento · Multi-Hub Logistics · iOS/Android · Web</div>
-        <p>Led end-to-end QA for the Combo Product rollout across India and UAE — 90%+ coverage across standard, express, VIP, and multi-hub delivery flows, with 20+ test scenarios spanning prepaid/postpaid orders, partial cancellations, refunds, invoicing, and tax calculations. Traced a critical production defect (combo line items silently dropped post-order) to a parent/child product misconfiguration, resolved an OOS-handling bug blocking checkout, and coordinated with backend and DevOps to fix intermittent stock outages across Chennai and UAE. Validated production deployments before go-live sign-off.</p>
-        </div>
-      </div>
+    <h2>Projects</h2>
+    <p class="lead">Six featured projects, with 20 more behind the button. Filter by area to see everything in it.</p>
+    <div class="filters" role="group" aria-label="Filter projects by area">
+      <button type="button" class="chip on" data-f="all" aria-pressed="true">All <span>26</span></button>
+      <button type="button" class="chip" data-f="orders" aria-pressed="false">Orders and logistics</button>
+      <button type="button" class="chip" data-f="pay" aria-pressed="false">Payments and refunds</button>
+      <button type="button" class="chip" data-f="price" aria-pressed="false">Pricing and catalog</button>
+      <button type="button" class="chip" data-f="rider" aria-pressed="false">Delivery app and riders</button>
+      <button type="button" class="chip" data-f="app" aria-pressed="false">Customer app and platform</button>
+    </div>
+    <div class="projects" id="projgrid">
+      <article class="proj" data-d="orders"><span class="dom d-orders">Orders and logistics</span><h3>Quick commerce and pETA</h3><dl><dt>Owned</dt><dd>QA for the quick-commerce rollout and the pETA (predictive ETA) integration.</dd><dt>Covered</dt><dd>Dynamic and 60-minute express slots, slot selector, store selection by location through the PETA API.</dd><dt>Caught</dt><dd>Slot usage not updating for sub-slots, and the ETA screen showing the wrong label.</dd></dl></article>
+      <article class="proj extra" data-d="orders"><span class="dom d-orders">Orders and logistics</span><h3>Bad geolocation flagging and SLA buffer</h3><dl><dt>Covered</dt><dd>Flagging addresses with bad geolocation in the serviceable-address API and the app, redirecting by location accuracy, and SLA buffer zones drawn by polygon.</dd><dt>Caught</dt><dd>Orders allowed on bad-geolocation addresses from the accounts page, and SLA buffers failing in the slot APIs.</dd></dl></article>
+      <article class="proj extra" data-d="orders"><span class="dom d-orders">Orders and logistics</span><h3>Live order tracking</h3><dl><dt>Covered</dt><dd>Quick-commerce live tracking on the map, from rider assignment to delivery.</dd><dt>Caught</dt><dd>The rider icon moving at assignment instead of at pickup.</dd></dl></article>
+      <article class="proj extra" data-d="orders"><span class="dom d-orders">Orders and logistics</span><h3>Deliver Now and express dispatch</h3><dl><dt>Covered</dt><dd>Deliver Now dispatch, rider mode, and express orders end to end across the app and backend.</dd></dl></article>
+      <article class="proj extra" data-d="orders"><span class="dom d-orders">Orders and logistics</span><h3>Skip slot capacity check</h3><dl><dt>Covered</dt><dd>The change that skips the slot capacity check, tested with Beluga scripts and Magento.</dd></dl></article>
+      <article class="proj" data-d="orders"><span class="dom d-orders">Orders and logistics</span><h3>3PL dispatch</h3><dl><dt>Covered</dt><dd>Hub Manager 3PL integration, the COD flow for 3PL, and the Blackbuck reconciliation page.</dd><dt>Caught</dt><dd>Express and B2B orders going to 3PL riders, orders not being assigned at all, and a role reaching a module it should not.</dd></dl></article>
+      <article class="proj extra" data-d="orders"><span class="dom d-orders">Orders and logistics</span><h3>Order edit</h3><dl><dt>Covered</dt><dd>Editing orders through XML-RPC and the pick-up app, and invoicing after an edit.</dd><dt>Caught</dt><dd>Order and invoice totals breaking after an XML-RPC edit.</dd></dl></article>
+      <article class="proj extra" data-d="orders"><span class="dom d-orders">Orders and logistics</span><h3>Frozen products</h3><dl><dt>Covered</dt><dd>Separate packing and last-mile delivery for frozen items, and nesting frozen products under a regular parent product in Magento and the catalog service.</dd></dl></article>
+      <article class="proj extra" data-d="orders"><span class="dom d-orders">Orders and logistics</span><h3>Inventory and hub operations</h3><dl><dt>Covered</dt><dd>Multi-hub stock transfer, nil-invoiced items going out of stock, return stock process, supplier batch disabling, PO capture in Hub Manager, min/max quantity checks, automated replenishment, and store stress measurement.</dd></dl></article>
+      <article class="proj" data-d="pay"><span class="dom d-pay">Payments and refunds</span><h3>Payment gateways</h3><dl><dt>Owned</dt><dd>Test cases for Ngenius, Juspay and Razorpay, plus Amazon Pay Later and dynamic QR.</dd><dt>Covered</dt><dd>Success, failure, cancellation, retry, webhook and COD scenarios on web and mobile. Also worked with Easebuzz, CRED, Simpl, SODEXO and Checkout.com.</dd><dt>Caught</dt><dd>COD above the order limit, wrong capture records, and refunds failing after gateway keys changed.</dd></dl></article>
+      <article class="proj" data-d="pay"><span class="dom d-pay">Payments and refunds</span><h3>Refunds and credit memos</h3><dl><dt>Covered</dt><dd>Auto refunds, multi-invoice credit memos, taxable shipping, the credit memo revamp, an FOC refund script, and checks that block negative amounts.</dd><dt>Caught</dt><dd>Two Highest-priority refund failures, refunds failing on a 0.1 difference, and tax mismatches when GST changed after invoicing.</dd></dl></article>
+      <article class="proj extra" data-d="pay"><span class="dom d-pay">Payments and refunds</span><h3>Purple Cashback and VIP</h3><dl><dt>Covered</dt><dd>Accrual, expiry reminders, rounding, cart edits, refunds, VIP Phase 2 and the UAE rollout.</dd><dt>Caught</dt><dd>Cashback turning permanent, a repeated-SMS loop, and a negative grand total.</dd></dl></article>
+      <article class="proj" data-d="price"><span class="dom d-price">Pricing and catalog</span><h3>QC Partner Pricing Editor</h3><dl><dt>Owned</dt><dd>QA from the test case file to the Nov 2025 production sign-off, and edits to the deployment note and SOP.</dd><dt>Covered</dt><dd>Tier, markup and discount rules, effective dates, geo catalogs, approval pipeline, role access, combo price recalculation.</dd><dt>Caught</dt><dd>MRP saved as 0, items skipping approval, and MRP not reaching child products.</dd></dl></article>
+      <article class="proj extra" data-d="price"><span class="dom d-price">Pricing and catalog</span><h3>Tax-inclusive pricing (India)</h3><dl><dt>Covered</dt><dd>The move to prices that include tax, across the customer app, m-web, desktop and Magento admin.</dd><dt>Caught</dt><dd>VAT shown instead of GST in India, broken totals after order edits, and a broken VIP pricing calculation.</dd></dl></article>
+      <article class="proj extra" data-d="price"><span class="dom d-price">Pricing and catalog</span><h3>Virtual combo products</h3><dl><dt>Covered</dt><dd>Converting combos to virtual combos: the migration script, tax class, stock deduction and cart rules.</dd><dt>Caught</dt><dd>Tax class not updating, a Highest-priority inventory save failure, and combos that could not be added to the cart.</dd></dl></article>
+      <article class="proj extra" data-d="price"><span class="dom d-price">Pricing and catalog</span><h3>Invoices, tax breakups and e-invoice</h3><dl><dt>Covered</dt><dd>Tax breakups on invoices and credit memos, e-invoice sync when a customer downloads one, and nil-invoiced items.</dd></dl></article>
+      <article class="proj extra" data-d="rider"><span class="dom d-rider">Delivery app and riders</span><h3>Delivery app</h3><dl><dt>Covered</dt><dd>Attendance and geofencing, delivery OTP, rider mode, packing workflows and moves between app versions.</dd><dt>Released</dt><dd>Verified delivery app releases 4.1.0 and 4.2.10.</dd></dl></article>
+      <article class="proj extra" data-d="rider"><span class="dom d-rider">Delivery app and riders</span><h3>Rider onboarding and insurance</h3><dl><dt>Covered</dt><dd>Quick rider onboarding with eKYC, the partner agreement option in the onboarding form, and rider insurance booking across several providers.</dd></dl></article>
+      <article class="proj extra" data-d="rider"><span class="dom d-rider">Delivery app and riders</span><h3>Rider payouts and hub cost</h3><dl><dt>Covered</dt><dd>Payout changes for quick-commerce orders, payout locking, hub cost automation and Hub Cost Analysis Phase 2.</dd><dt>Caught</dt><dd>A table error on the rider payout and bulk payout pages.</dd></dl></article>
+      <article class="proj extra" data-d="rider"><span class="dom d-rider">Delivery app and riders</span><h3>Call masking</h3><dl><dt>Covered</dt><dd>Delivery app, customer app and admin settings, across every mix of old and new app versions.</dd><dt>Caught</dt><dd>Numbers exposed in the dialer, redial bypassing masking, and invalid call windows accepted.</dd></dl></article>
+      <article class="proj" data-d="app"><span class="dom d-app">Customer app and platform</span><h3>In-app support chat</h3><dl><dt>Owned</dt><dd>End-to-end QA and the QA demo for the Chatwoot integration.</dd><dt>Caught</dt><dd>15 bugs, including agent availability, duplicate reports and photo upload.</dd></dl></article>
+      <article class="proj extra" data-d="app"><span class="dom d-app">Customer app and platform</span><h3>CRM and campaigns</h3><dl><dt>Covered</dt><dd>CustomerGlu campaigns, the NinjaCat v2 revamp for SMS, WhatsApp and RCS, rich content, and events through Redpanda.</dd><dt>Caught</dt><dd>Campaigns failing to create, and events never reaching Redpanda.</dd></dl></article>
+      <article class="proj extra" data-d="app"><span class="dom d-app">Customer app and platform</span><h3>Partner and B2B integrations</h3><dl><dt>Covered</dt><dd>MRPL, Loyalworld, Spencer's and SPAR stores, Bites and Bowls (UAE), franchise markup pricing, B2B order limits in Hub Manager, and the Carrefour demo.</dd><dt>Caught</dt><dd>Partner order totals and invoice amounts calculating wrongly, and markup accepting values above 100.</dd></dl></article>
+      <article class="proj extra" data-d="app"><span class="dom d-app">Customer app and platform</span><h3>Cordova to React Native migration</h3><dl><dt>Covered</dt><dd>Regression of existing app features on both Android and iOS after the move to React Native.</dd></dl></article>
+      <article class="proj extra" data-d="app"><span class="dom d-app">Customer app and platform</span><h3>Deep links and push notifications</h3><dl><dt>Covered</dt><dd>Deep link patterns and MoEngage push notifications across app releases.</dd></dl></article>
+      <article class="proj extra" data-d="app"><span class="dom d-app">Customer app and platform</span><h3>App store and web releases</h3><dl><dt>Covered</dt><dd>Sanity and regression for iOS, Android, delivery app and m-site releases, including the Android 16 KB build for the Google Play deadline.</dd></dl></article>
+    </div>
+    <button type="button" class="showall" id="showall" aria-expanded="false">Show all 26 projects</button>
+  </div>
+</section>
 
-      <div class="proj-card reveal proj-featured">
-        <div class="proj-status">Resolved</div>
-        <h3>Multi-Gateway Payment QA &amp; Integration Testing</h3>
-        <div class="proj-tools">Juspay · Razorpay · Ngenius · Easebuzz · CRED · SODEXO</div>
-        <p>Validated end-to-end payment flows across 6+ gateways spanning India and UAE, including the gateway migration from Ngenius to Juspay (UAE) and direct Razorpay to Juspay-orchestrated flows (India). Diagnosed critical payment authorization failures via Juspay sandbox logs and webhook analysis, and traced an intermittent post-OTP payment failure across Android 14/15/16 and iOS 18.7.2 to a production fix validated across all 4 OS versions. Led QA for Razorpay QR code payments end-to-end — generation, webhook-simulated UPI capture, and expiry handling — catching 3 critical UX issues in the expiry flow. Performed deep database-level verification across payment_refund, upi_payment, orders, and special_payment tables, and oversaw 27+ scenario regression testing for Razorpay and Easebuzz SDK upgrades.</p>
-        <div class="proj-links">
-          <span>6+ Gateways</span>
-          <span>4 Platforms</span>
-          <span>27+ Regression Scenarios</span>
-        </div>
-      </div>
+<section id="releases">
+  <div class="wrap">
+    <h2>Release log</h2>
+    <p class="lead">Store and web releases Surendra verified before they went out, newest first.</p>
+    <table class="log">
+      <thead><tr><th scope="col">When</th><th scope="col">Release</th><th scope="col">What he verified</th><th scope="col">Result</th></tr></thead>
+      <tbody>
+        <tr><td>Nov 2026</td><td>M-site release</td><td>Production smoke and regression of the mobile website.</td><td><span class="pill fixed">Shipped</span></td></tr>
+        <tr><td>May 2026</td><td>Android 16 KB build</td><td>Build and smoke tests for Google Play's 16 KB page size rule, ahead of the May 30 deadline.</td><td><span class="pill fixed">Shipped</span></td></tr>
+        <tr><td>May 2026</td><td>Delivery app 4.1.0 and 4.2.10</td><td>Regression of the rider app across both versions.</td><td><span class="pill fixed">Shipped</span></td></tr>
+        <tr><td>Jan 2026</td><td>Customer app 8.6.2</td><td>Fix verification and release regression on Android and iOS.</td><td><span class="pill fixed">Shipped</span></td></tr>
+        <tr><td>Nov 2025</td><td>Customer app 8.4.0</td><td>Sanity and regression suite on Android and iOS.</td><td><span class="pill fixed">Shipped</span></td></tr>
+        <tr><td>Mar 2024</td><td>iOS 5.4.2</td><td>Store release testing on iOS 17.3.1.</td><td><span class="pill fixed">Shipped</span></td></tr>
+        <tr><td>Feb 2024</td><td>iOS 5.4.0</td><td>Release testing, including tax-inclusive pricing screens.</td><td><span class="pill fixed">Shipped</span></td></tr>
+        <tr><td>Feb 2022</td><td>iOS 2.6.0 and 2.6.1</td><td>TestFlight and store release testing.</td><td><span class="pill fixed">Shipped</span></td></tr>
+        <tr><td>Dec 2021</td><td>iOS 2.2.7</td><td>Store release verification.</td><td><span class="pill fixed">Shipped</span></td></tr>
+        <tr><td>Nov 2021</td><td>iOS and Android 2.2.6</td><td>Cross-platform store release regression.</td><td><span class="pill fixed">Shipped</span></td></tr>
+        <tr><td>Oct 2021</td><td>iOS 2.2.5</td><td>Store release regression.</td><td><span class="pill fixed">Shipped</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
 
-      <div class="proj-card reveal proj-featured">
-        <div class="proj-status">Resolved</div>
-        <h3>Cordova-to-React Native Migration QA</h3>
-        <div class="proj-tools">Cordova · React Native · Regression Testing</div>
-        <p>Served as QA lead through the Cordova-to-React Native app migration, validating feature parity across 17+ pending features including payment gateways, push notifications, and stories. Built a regression comparison matrix between Cordova and RN builds that surfaced platform-specific behavioral differences — including a duplicate address bug that was fixed in Cordova but reproduced in RN. Maintained parallel Cordova release testing (Android v4.14.1, v4.14.3, iOS) throughout the phased migration, coordinating with DevOps to validate Cordova and RN branches simultaneously without regressing either platform.</p>
-        <div class="proj-links">
-          <span>17+ Features Validated</span>
-          <span>Dual-Platform Testing</span>
-        </div>
+<section id="samples">
+  <div class="wrap">
+    <h2>Sample artifacts</h2>
+    <p class="lead">How Surendra writes test cases and bug reports. These are rewritten examples based on real work, with no company data.</p>
+    <div class="samples">
+      <div class="artifact">
+        <h3>Test cases: call window field</h3>
+        <p class="meta">Technique: boundary value analysis and equivalence partitioning. Spec: whole minutes from 1 to 5.</p>
+        <table class="mini">
+          <thead><tr><th scope="col">Case</th><th scope="col">Input</th><th scope="col">Expected</th></tr></thead>
+          <tbody>
+            <tr><td>Lower boundary</td><td>1</td><td>Saved</td></tr>
+            <tr><td>Upper boundary</td><td>5</td><td>Saved</td></tr>
+            <tr><td>Just above upper</td><td>6</td><td>Rejected with a clear message</td></tr>
+            <tr><td>Just below lower</td><td>0</td><td>Rejected with a clear message</td></tr>
+            <tr><td>Negative</td><td>-1</td><td>Rejected</td></tr>
+            <tr><td>Text</td><td>five</td><td>Rejected</td></tr>
+            <tr><td>Decimal</td><td>2.5</td><td>Rejected</td></tr>
+            <tr><td>Blank</td><td>(empty)</td><td>Rejected, field marked required</td></tr>
+          </tbody>
+        </table>
       </div>
-
-      <div class="proj-card reveal proj-featured">
-        <div class="proj-status">Resolved</div>
-        <h3>Deep Link &amp; Push Notification QA</h3>
-        <div class="proj-tools">MoEngage · Deep Linking · Cordova/RN</div>
-        <p>Validated 10+ deep-link URI patterns across the customer and delivery apps, and root-caused a critical production push-notification outage to a URL construction bug in the Magento-to-RedPanda-to-MoEngage pipeline (a silent "/apiv1" instead of "/api/v1" routing error) — restoring delivery with zero regression across 7+ major app releases. Led cross-platform push-notification QA across Android 11–16 and iOS 17+, covering 5+ MoEngage template types, SDK upgrades, notification-permission flows, and the AWS SNS-to-MoEngage migration with primary/fallback routing verification. Also validated Universal Links and App Links for partner integrations (Yes Rewards/Loyyal UAE), confirming token extraction and checkout routing.</p>
-        <div class="proj-links">
-          <span>10+ Deep Link Patterns</span>
-          <span>7+ Releases, Zero Regression</span>
-        </div>
-      </div>
-
-      <div class="proj-card reveal">
-        <div class="proj-status">Resolved</div>
-        <h3>Bad Geolocation Flagging &amp; SLA Buffer Control</h3>
-        <div class="proj-tools">Polygon Mapping · pETA</div>
-        <p>Led QA for address-serviceability logic across polygon matching, pincode fallback, and SLA buffer zones — catching a critical loop bug that trapped customers in infinite confirmation cycles.</p>
-      </div>
-      <div class="proj-card reveal">
-        <div class="proj-status">Resolved</div>
-        <h3>Skip Slot Capacity Check</h3>
-        <div class="proj-tools">Beluga Scripting · Magento</div>
-        <p>Drove QA for hub-transfer and stock-transfer orders, unblocking bulk fulfillment during peak capacity by eliminating slot-blocking defects.</p>
-      </div>
-      <div class="proj-card reveal">
-        <div class="proj-status">Resolved</div>
-        <h3>eKYC Quick Rider Onboarding</h3>
-        <div class="proj-tools">Postman · REST APIs</div>
-        <p>Built the QA framework for a third-party eKYC integration, authoring Postman test collections that caught non-functional APIs ahead of client readiness.</p>
-      </div>
-      <div class="proj-card reveal">
-        <div class="proj-status">Resolved</div>
-        <h3>Purple Cashback Expiry &amp; Loyalty Engine</h3>
-        <div class="proj-tools">Cron Jobs · SMS Logic</div>
-        <p>Validated batch reminder logic and per-kg cashback rounding for the loyalty program, catching a critical batch-size bug sending SMS to all users instead of the configured limit.</p>
-      </div>
-      <div class="proj-card reveal">
-        <div class="proj-status">Resolved</div>
-        <h3>NinjaCat v2 Campaign Platform Revamp</h3>
-        <div class="proj-tools">SMS · WhatsApp · RCS</div>
-        <p>Led QA across campaign creation channels, uncovering critical bugs including circular JSON errors, campaign duplication, and scheduled sends getting stuck.</p>
-      </div>
-      <div class="proj-card reveal">
-        <div class="proj-status">Resolved</div>
-        <h3>Hub Cost Analysis — Phase 2</h3>
-        <div class="proj-tools">Operational Analytics</div>
-        <p>Validated Store Stress Measure metrics — DE availability, order backlog, SLA breach rate — verifying historical data collection accuracy for operational analytics.</p>
+      <div class="artifact bug">
+        <h3>Bug report: call window accepts invalid values</h3>
+        <dl class="bugdl">
+          <dt>Severity</dt><dd><span class="pill med">Medium</span></dd>
+          <dt>Environment</dt><dd>QA server, admin settings page, Chrome on desktop</dd>
+          <dt>Steps</dt><dd><ol><li>Open the call masking settings.</li><li>Enter "10" in the post-delivery call window.</li><li>Save. Repeat with "abc".</li></ol></dd>
+          <dt>Expected</dt><dd>Both values are rejected. Only whole minutes from 1 to 5 can be saved.</dd>
+          <dt>Actual</dt><dd>Both values save. Riders can then be called for longer than allowed.</dd>
+          <dt>Evidence</dt><dd>Screen recording, the saved value in the settings table, and the API response.</dd>
+          <dt>Status</dt><dd><span class="pill fixed">Fixed and re-verified</span></dd>
+        </dl>
       </div>
     </div>
   </div>
@@ -373,152 +609,63 @@
 
 <section id="skills">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="sec-num">04</span><h2>Skills</h2></div>
-    <div class="skill-groups">
-      <div class="skill-group reveal">
-        <h4>Testing</h4>
-        <div class="tags">
-          <span class="tag">Functional Testing</span>
-          <span class="tag">Regression Testing</span>
-          <span class="tag">API Testing</span>
-          <span class="tag">End-to-End Testing</span>
-          <span class="tag">Test Case Design</span>
-          <span class="tag">Defect Triage</span>
-          <span class="tag">Webhook Testing</span>
-          <span class="tag">Integration Testing</span>
-          <span class="tag">Mobile App Testing</span>
-          <span class="tag">Negative &amp; Boundary Testing</span>
-          <span class="tag">Backward Compatibility</span>
-          <span class="tag">UAT &amp; Release Testing</span>
-        </div>
-      </div>
-      <div class="skill-group reveal">
-        <h4>Debugging &amp; RCA</h4>
-        <div class="tags">
-          <span class="tag">Root Cause Analysis</span>
-          <span class="tag">Production Triage</span>
-          <span class="tag">Server Logs</span>
-          <span class="tag">SQL Queries</span>
-          <span class="tag">API Request/Response Analysis</span>
-          <span class="tag">Kafka / Redpanda Events</span>
-          <span class="tag">Cron &amp; SMS Logs</span>
-        </div>
-      </div>
-      <div class="skill-group reveal">
-        <h4>Tools</h4>
-        <div class="tags">
-          <span class="tag">Jira</span>
-          <span class="tag">Postman</span>
-          <span class="tag">Beluga Scripting</span>
-          <span class="tag">Slack</span>
-          <span class="tag">Git / Bitbucket</span>
-          <span class="tag">Mailtrap</span>
-          <span class="tag">MoEngage</span>
-        </div>
-      </div>
-      <div class="skill-group reveal">
-        <h4>Payment Gateways</h4>
-        <div class="tags">
-          <span class="tag">Juspay</span>
-          <span class="tag">Razorpay</span>
-          <span class="tag">Ngenius</span>
-          <span class="tag">Easebuzz</span>
-          <span class="tag">CRED</span>
-          <span class="tag">SODEXO</span>
-          <span class="tag">Checkout.com</span>
-        </div>
-      </div>
-      <div class="skill-group reveal">
-        <h4>Platforms</h4>
-        <div class="tags">
-          <span class="tag">Magento</span>
-          <span class="tag">Sailfish</span>
-          <span class="tag">Cordova</span>
-          <span class="tag">React Native</span>
-          <span class="tag">MySQL</span>
-        </div>
-      </div>
-      <div class="skill-group reveal">
-        <h4>Domains</h4>
-        <div class="tags">
-          <span class="tag">Order Management</span>
-          <span class="tag">Payments &amp; Refunds</span>
-          <span class="tag">Logistics</span>
-          <span class="tag">Pricing Engines</span>
-          <span class="tag">CRM / Campaigns</span>
-          <span class="tag">Geolocation Services</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="leadership">
-  <div class="wrap">
-    <div class="sec-head reveal"><span class="sec-num">05</span><h2>Leadership</h2></div>
-    <div class="lead-grid">
-      <div class="lead-card reveal">
-        <div class="icon">3+</div>
-        <h4>Team Mentorship</h4>
-        <p>Directly mentors 3+ junior QA engineers through structured test-case reviews and KT sessions on payments, delivery, and campaign systems — measurably improving team-wide defect-detection rates.</p>
-      </div>
-      <div class="lead-card reveal">
-        <div class="icon">QA</div>
-        <h4>Process &amp; Enablement</h4>
-        <p>Built flowcharts for complex geolocation flows and authored onboarding documentation, cutting ramp-up time for new QA hires and standardizing quality practices across modules.</p>
-      </div>
-      <div class="lead-card reveal">
-        <div class="icon">v2</div>
-        <h4>QA Template Redesign</h4>
-        <p>Designed and introduced a consolidated test-case and defect-tracking template — replacing 5 disconnected phase-specific sheets with one master sheet, standardized dropdowns, and a live pass-rate/defect dashboard — improving test visibility across the QA team.</p>
-      </div>
-      <div class="lead-card reveal">
-        <div class="icon">SP</div>
-        <h4>Sprint Planning &amp; Hiring</h4>
-        <p>Plans each sprint's testing against development commitments, sets estimates and release sign-off, and interviews QA candidates to choose the right people for the team.</p>
-      </div>
+    <h2>Skills</h2>
+    <p class="lead">Tools and methods Surendra uses every week.</p>
+    <div class="skills">
+      <div><h3>Testing</h3><p>Functional, regression, integration, end-to-end, UAT, smoke, release, API, database, mobile, negative and boundary, backward compatibility.</p></div>
+      <div><h3>Debugging</h3><p>Root cause analysis with server logs, SQL queries, API requests and responses, cron and SMS logs, and Kafka/Redpanda events.</p></div>
+      <div><h3>Leadership</h3><p>Sprint test planning, test strategy, estimation, release sign-off, mentoring, interviewing, test case review.</p></div>
+      <div><h3>Tools</h3><p>Jira, Confluence, Postman, MySQL, Magento admin, Yellowfin, Chatwoot, MoEngage, Beluga scripting, Mailtrap, Slack, Git and Bitbucket.</p></div>
+      <div><h3>Payments</h3><p>Juspay, Razorpay, Ngenius, Easebuzz, Amazon Pay Later, CRED, Simpl, SODEXO, Checkout.com, dynamic QR, COD and payment links.</p></div>
+      <div><h3>Platforms</h3><p>Web, m-site, Android, iOS, React Native, Cordova, Magento, Sailfish, the delivery app, Hub Manager and Blackbuck.</p></div>
     </div>
   </div>
 </section>
 
 <section id="education">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="sec-num">06</span><h2>Education</h2></div>
-    <div class="job-card reveal">
-      <div class="job-head">
-        <div>
-          <h3>B.Sc. (Mathematics, Physics, Chemistry) <span class="mono" style="color:var(--text-dim);font-size:14px;">@</span> <span class="company">Andhra University</span></h3>
-        </div>
-        <div class="job-date">2005 — 2009</div>
-      </div>
-      <div class="job-loc">Andhra Pradesh, India</div>
-    </div>
+    <h2>Education</h2>
+    <div class="edu" style="margin-top:20px;"><strong>B.Sc. in Mathematics, Physics and Chemistry, Andhra University</strong><span>2005 to 2009</span></div>
   </div>
 </section>
+</main>
 
 <footer id="contact">
   <div class="wrap">
-    <h2 class="display">Let's talk quality.</h2>
-    <p>Open to QA leadership roles in product-based e-commerce and platform teams.</p>
-    <div class="contact-row">
-      <a href="mailto:surendrareddy.g@outlook.com" class="btn btn-primary">surendrareddy.g@outlook.com</a>
-      <a href="tel:+917799415533" class="btn btn-ghost">+91-7799415533</a>
-      <a href="https://www.linkedin.com/in/surendra-reddy-gondela-38744a243/" class="btn btn-ghost">LinkedIn</a>
-      <a href="https://github.com/Surendra0070" class="btn btn-ghost">GitHub</a>
+    <h2>Ready for the next release.</h2>
+    <p>Open to QA Lead and Test Lead roles in Bengaluru, at product companies in e-commerce, payments and logistics.</p>
+    <div class="links">
+      <a class="btn solid" href="mailto:surendrareddy.g@outlook.com">Email surendrareddy.g@outlook.com</a>
+      <a class="btn" href="tel:+917799415533">Call +91 77994 15533</a>
+      <a class="btn" href="https://www.linkedin.com/in/surendra-reddy-gondela-38744a243/">LinkedIn profile</a>
+      <a class="btn" href="Surendra_Reddy_Gondela_QA_Lead_Resume.pdf" download>Resume PDF</a>
     </div>
-    <div class="foot-note">Bengaluru, India — build passing.</div>
+    <p class="fine">Gondela Surendra Reddy, Bengaluru, India.</p>
   </div>
 </footer>
 
 <script>
-  const revealEls = document.querySelectorAll('.reveal');
-  const io = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{
-      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
-    });
-  },{threshold:0.12});
-  revealEls.forEach(el=>io.observe(el));
+  (function(){
+    var chips=document.querySelectorAll('.chip'), cards=document.querySelectorAll('#projgrid .proj');
+    chips.forEach(function(c){c.addEventListener('click',function(){
+      var f=c.getAttribute('data-f');
+      chips.forEach(function(x){var on=x===c;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false');});
+      cur=f; apply();
+    });});
+    var cur='all', open=false, btn=document.getElementById('showall');
+    function apply(){
+      cards.forEach(function(k){
+        var inDom=(cur==='all'||k.getAttribute('data-d')===cur);
+        var isExtra=k.classList.contains('extra');
+        k.hidden=!inDom || (cur==='all' && isExtra && !open);
+      });
+      btn.hidden=(cur!=='all');
+      btn.textContent=open?'Show featured only':'Show all 26 projects';
+      btn.setAttribute('aria-expanded',open?'true':'false');
+    }
+    btn.addEventListener('click',function(){open=!open;apply();});
+    apply();
+  })();
 </script>
-
 </body>
 </html>
